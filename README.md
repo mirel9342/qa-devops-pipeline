@@ -36,9 +36,19 @@ npm test
 
 O Playwright inicia a API automaticamente durante os testes. Também é possível executar em modo interativo com `npx playwright test --ui`.
 
-## Integração contínua
+## CI e deploy contínuo
 
-O workflow `.github/workflows/ci.yml` executa `npm ci` e `npm test` em cada `push` e `pull_request`, usando Node.js 22. Para ativá-lo, publique este projeto em um repositório GitHub; nenhuma configuração adicional de secrets é necessária.
+O workflow `.github/workflows/ci.yml` executa `npm ci` e `npm test` em cada `push` e `pull_request`, usando Node.js 22. Em um `push` para `main`, após os testes passarem, ele também solicita o deploy no Render. Pull requests executam somente os testes.
+
+### Configurar o Render
+
+1. No Render, crie um **Web Service** conectado a este repositório e selecione a branch `main`.
+2. Configure o comando de build como `npm ci` e o comando de início como `npm start`.
+3. Defina o health check path como `/health` e desative o deploy automático do Render, para que a publicação seja disparada pelo workflow depois dos testes.
+4. Nas configurações do serviço no Render, crie um **Deploy Hook**.
+5. No GitHub, abra **Settings > Secrets and variables > Actions > New repository secret** e salve a URL do hook como `RENDER_DEPLOY_HOOK_URL`.
+
+Depois disso, cada `push` em `main` que passe nos testes solicita um novo deploy. O passo verde do workflow confirma que o Render aceitou a solicitação; acompanhe o término e o estado final do deploy no painel do Render. O endpoint `GET /health` retorna `{"status":"ok"}` e é usado pelo health check do serviço.
 
 ## Endpoints
 

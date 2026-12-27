@@ -14,6 +14,13 @@ async function createTask(request, overrides = {}) {
   return (await response.json()).data;
 }
 
+test('reports that the API is healthy', async ({ request }) => {
+  const response = await request.get('/health');
+
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual({ status: 'ok' });
+});
+
 test('creates a task and applies the default status', async ({ request }) => {
   const response = await request.post('/api/tasks', {
     data: {
