@@ -50,6 +50,15 @@ O workflow `.github/workflows/ci.yml` executa `npm ci` e `npm test` em cada `pus
 
 Depois disso, cada `push` em `main` que passe nos testes solicita um novo deploy. O passo verde do workflow confirma que o Render aceitou a solicitação; acompanhe o término e o estado final do deploy no painel do Render. O endpoint `GET /health` retorna `{"status":"ok"}` e é usado pelo health check do serviço.
 
+### API publicada
+
+A API está disponível em: https://qa-devops-pipeline.onrender.com
+
+- Health check: https://qa-devops-pipeline.onrender.com/health
+- Listar tarefas: https://qa-devops-pipeline.onrender.com/api/tasks
+
+No plano gratuito do Render, o serviço pode entrar em modo de espera após um período sem acessos. A primeira requisição depois disso pode demorar enquanto a aplicação inicia.
+
 ## Endpoints
 
 Todas as respostas de sucesso com conteúdo usam o formato `{ "data": ... }`. Erros usam `{ "error": { "message": "..." } }`.
@@ -101,4 +110,4 @@ curl -X PATCH http://localhost:3000/api/tasks/uuid-gerado ^
   -d "{\"status\":\"completed\"}"
 ```
 
-Tarefas são mantidas apenas enquanto o processo está em execução e são removidas ao reiniciar a aplicação.
+As tarefas são armazenadas somente em memória. Elas podem ser perdidas quando a aplicação reinicia, é publicada novamente ou entra em modo de espera no Render. Esta versão não usa banco de dados nem oferece persistência dos dados.
