@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Arquitetura do Task Manager API e pipeline CI/CD</title>
+  <desc id="description">Diagrama da API Node.js e Express hospedada no Render e do fluxo GitHub Actions com testes Playwright e deploy condicionado à aprovação dos testes.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b31"/>
+      <stop offset="1" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#52d6c7"/>
+      <stop offset="1" stop-color="#73a7ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#88a5cc"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#52d6c7"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .muted { fill: #9aabc6; }
+      .white { fill: #f3f7ff; }
+      .small { font-size: 17px; }
+      .label { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+      .card { fill: #131f34; stroke: #2c3c56; stroke-width: 2; }
+      .inner { fill: #18263d; stroke: #354966; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <circle cx="1450" cy="80" r="230" fill="#26578c" opacity=".09"/>
+  <circle cx="120" cy="930" r="270" fill="#1bb4a7" opacity=".06"/>
+
+  <text x="90" y="83" class="white" font-size="18" font-weight="700" letter-spacing="4">PROJETO DE PORTFÓLIO</text>
+  <text x="90" y="145" class="white" font-size="48" font-weight="750">Task Manager API</text>
+  <text x="92" y="184" class="muted" font-size="22">Arquitetura aplicada · QA Automation · CI/CD</text>
+  <rect x="90" y="218" width="1420" height="3" rx="2" fill="url(#accent)"/>
+
+  <text x="95" y="270" fill="#52d6c7" class="label">APLICAÇÃO EM PRODUÇÃO</text>
+
+  <rect x="95" y="310" width="300" height="220" rx="20" class="card"/>
+  <circle cx="145" cy="365" r="25" fill="#203b54"/>
+  <path d="M133 365h24M145 353v24" stroke="#65d9cc" stroke-width="3" stroke-linecap="round"/>
+  <text x="133" y="421" class="white" font-size="25" font-weight="700">Cliente HTTP</text>
+  <text x="133" y="459" class="muted small">Browser · curl · API client</text>
+  <text x="133" y="493" fill="#73a7ff" class="small">Requisições REST</text>
+
+  <path d="M410 420h78" fill="none" stroke="#88a5cc" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="415" y="398" class="muted" font-size="15">HTTPS</text>
+
+  <rect x="510" y="290" width="995" height="280" rx="22" fill="#101c2f" stroke="#3b5679" stroke-width="2"/>
+  <rect x="510" y="290" width="995" height="58" rx="22" fill="#172942"/>
+  <path d="M510 326v22h995v-22" fill="#172942"/>
+  <circle cx="546" cy="319" r="7" fill="#52d6c7"/>
+  <text x="566" y="326" class="white" font-size="19" font-weight="700">RENDER · WEB SERVICE</text>
+  <text x="1300" y="326" class="muted" font-size="15">Node.js · porta dinâmica</text>
+
+  <rect x="550" y="375" width="525" height="155" rx="16" class="inner"/>
+  <text x="580" y="415" fill="#73a7ff" class="label">API REST</text>
+  <text x="580" y="454" class="white" font-size="22" font-weight="700">Express</text>
+  <text x="580" y="486" class="muted" font-size="17">CRUD de tarefas · validação · erros HTTP</text>
+  <text x="580" y="514" class="muted" font-size="16">GET /health  ·  /api/tasks</text>
+
+  <path d="M1090 451h65" fill="none" stroke="#88a5cc" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1082" y="431" class="muted" font-size="14">lê / grava</text>
+
+  <rect x="1170" y="375" width="295" height="155" rx="16" class="inner"/>
+  <text x="1196" y="415" fill="#52d6c7" class="label">ARMAZENAMENTO</text>
+  <text x="1196" y="455" class="white" font-size="21" font-weight="700">Memória (Map)</text>
+  <text x="1196" y="487" class="muted" font-size="16">Sem banco de dados</text>
+  <text x="1196" y="514" fill="#f4c978" font-size="14">Dados voláteis</text>
+
+  <text x="95" y="627" fill="#73a7ff" class="label">PIPELINE DE CI/CD</text>
+
+  <rect x="95" y="665" width="350" height="185" rx="20" class="card"/>
+  <rect x="128" y="700" width="43" height="43" rx="12" fill="#263953"/>
+  <path d="M149 708v27m-10-17 10-10 10 10m-20 9v7h20v-7" fill="none" stroke="#f3f7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="729" class="white" font-size="24" font-weight="700">GitHub</text>
+  <text x="130" y="780" class="muted" font-size="18">Push na main · Pull request</text>
+  <text x="130" y="817" fill="#73a7ff" font-size="16">Repositório versionado</text>
+
+  <path d="M460 757h73" fill="none" stroke="#88a5cc" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="555" y="665" width="485" height="185" rx="20" class="card"/>
+  <text x="590" y="710" fill="#73a7ff" class="label">GITHUB ACTIONS</text>
+  <text x="590" y="750" class="white" font-size="22" font-weight="700">CI · Integração contínua</text>
+  <text x="590" y="789" class="muted" font-size="17">npm ci  →  Playwright API tests</text>
+  <text x="590" y="820" class="muted" font-size="16">APIRequestContext · 10 testes</text>
+
+  <path d="M1055 757h72" fill="none" stroke="#52d6c7" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="1050" y="733" class="muted" font-size="14">se passar na main</text>
+
+  <rect x="1150" y="665" width="355" height="185" rx="20" fill="#122a32" stroke="#2d726f" stroke-width="2"/>
+  <text x="1185" y="710" fill="#52d6c7" class="label">DEPLOY CONTÍNUO</text>
+  <text x="1185" y="750" class="white" font-size="22" font-weight="700">Render Deploy Hook</text>
+  <text x="1185" y="789" class="muted" font-size="17">Publica a versão aprovada</text>
+  <text x="1185" y="820" fill="#52d6c7" font-size="16">Deploy automático na main</text>
+
+  <rect x="95" y="895" width="1410" height="1" fill="#293950"/>
+  <text x="95" y="933" class="muted" font-size="16">Node.js · Express · Playwright · GitHub Actions · Render</text>
+  <text x="1505" y="933" text-anchor="end" class="muted" font-size="16">QA + DevOps</text>
+</svg>
